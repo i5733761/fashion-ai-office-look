@@ -1,0 +1,28 @@
+{
+  "situation": "interview",
+  "situation_label": "면접",
+  "temperature_c": 8.0,
+  "budget": "balanced",
+  "budget_label": "균형",
+  "score": 96,
+  "verdict": "바로 입고 나가도 좋은 조합이에요.",
+  "scores": {
+    "formality_fit": 90,
+    "color_harmony": 100,
+    "weather_fit": 100,
+    "completeness": 100
+  },
+  "average_formality": 4.12,
+  "target_formality": 4.5,
+  "risky_items": [],
+  "suggestions": [
+    "거울 앞에서 정면·측면 사진을 찍어 어깨선과 기장이 단정한지 확인하세요.",
+    "신발과 벨트·가방 색을 맞추면 같은 옷도 더 정돈돼 보여요.",
+    "전날 밤에 옷을 걸어두고 주름만 펴도 첫인상이 달라져요."
+  ],
+  "shopping_checklist": [
+    "지금 조합이 괜찮아요. 같은 격식 수준의 상의 1개만 더 있으면 돌려 입기 쉬워요.",
+    "자주 입는 아이템부터 좋은 소재로, 가끔 입는 건 가성비로 나누세요."
+  ],
+  "mode": "local-rule-engine"
+}
