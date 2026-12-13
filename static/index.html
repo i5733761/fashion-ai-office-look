@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OfficeLook AI - 연구실 출근룩에서 면접룩까지</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">학부연구생, 연구실 출근룩에서 면접룩까지</p>
+      <h1>OfficeLook AI</h1>
+      <p class="sub">상황에 맞는 코디인지 점수로 확인하고, 고칠 점과 쇼핑 체크리스트를 받아보세요.</p>
+      <p id="mode" class="mode">로컬 데모 모드 (API 키 없이 실행 중)</p>
+    </header>
+
+    <form id="form">
+      <label>상황
+        <select id="situation">
+          <option value="lab">연구실 출근</option>
+          <option value="daily">데일리</option>
+          <option value="meeting">회의</option>
+          <option value="intern_first_day">인턴 첫 출근</option>
+          <option value="interview" selected>면접</option>
+        </select>
+      </label>
+      <label>기온 (도)
+        <input id="temperature" type="number" value="8" min="-20" max="40">
+      </label>
+      <label>예산 성향
+        <select id="budget">
+          <option value="value">가성비 우선</option>
+          <option value="balanced" selected>균형</option>
+          <option value="premium">퀄리티 우선</option>
+        </select>
+      </label>
+
+      <fieldset><legend>상의</legend>
+        <select id="top-type">
+          <option value="hoodie">후드</option><option value="tshirt">티셔츠</option>
+          <option value="sweatshirt">맨투맨</option><option value="knit">니트</option>
+          <option value="shirt" selected>셔츠</option><option value="blazer">블레이저</option>
+        </select>
+        <select id="top-color" class="color"></select>
+      </fieldset>
+      <fieldset><legend>하의</legend>
+        <select id="bottom-type">
+          <option value="jeans">청바지</option><option value="shorts">반바지</option>
+          <option value="chino">치노 팬츠</option><option value="slacks" selected>슬랙스</option>
+        </select>
+        <select id="bottom-color" class="color"></select>
+      </fieldset>
+      <fieldset><legend>신발</legend>
+        <select id="shoes-type">
+          <option value="sneakers">운동화</option><option value="sandals">샌들</option>
+          <option value="loafers" selected>로퍼</option><option value="oxfords">옥스퍼드 슈즈</option>
+          <option value="boots">부츠</option>
+        </select>
+        <select id="shoes-color" class="color"></select>
+      </fieldset>
+      <fieldset><legend>아우터</legend>
+        <select id="outer-type">
+          <option value="none">없음</option><option value="padding">패딩</option>
+          <option value="coat" selected>코트</option><option value="trench">트렌치코트</option>
+          <option value="cardigan">가디건</option>
+        </select>
+        <select id="outer-color" class="color"></select>
+      </fieldset>
+
+      <label class="check">
+        <input id="use-grok" type="checkbox"> Grok 조언도 받기 (서버에 API 키가 있을 때만 동작)
+      </label>
+      <button type="submit">코디 점수 확인하기</button>
+    </form>
+
+    <section id="result" hidden>
+      <h2 id="score"></h2>
+      <p id="verdict"></p>
+      <div id="bars"></div>
+      <h3>주의할 점</h3><ul id="risky"></ul>
+      <h3>개선 제안</h3><ol id="suggestions"></ol>
+      <h3>쇼핑 체크리스트</h3><ul id="checklist"></ul>
+      <div id="grok-box" hidden><h3>Grok 조언</h3><p id="grok"></p></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
