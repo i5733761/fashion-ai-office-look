@@ -1,0 +1,1 @@
+# No third-party dependencies. OfficeLook AI uses only the Python standard library.
